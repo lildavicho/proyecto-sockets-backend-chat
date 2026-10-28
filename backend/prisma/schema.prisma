@@ -1,0 +1,49 @@
+generator client {
+    provider = "prisma-client-js"
+}
+
+datasource db {
+    provider = "postgresql"
+}
+
+model User {
+    id         String               @id @default(uuid()) @db.Uuid
+    name       String
+    email      String               @unique
+    password   String
+    createdAt  DateTime             @default(now())
+    membership ConversationMember[]
+    messages   Message[]
+}
+
+model Conversation {
+    id         String               @id @default(uuid()) @db.Uuid
+    title      String?
+    createdAt  DateTime             @default(now())
+    members    ConversationMember[]
+    messages   Message[]
+}
+
+model ConversationMember {
+    id             String               @id @default(uuid()) @db.Uuid
+    userId         String               @db.Uuid
+    conversationId String               @db.Uuid
+    role           String               @default("member")
+    joinedAt       DateTime             @default(now())
+    
+    user           User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+    conversation   Conversation         @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+
+    @@unique([userId, conversationId])
+}
+
+model Message {
+    id             String               @id @default(uuid()) @db.Uuid
+    content        String
+    createdAt      DateTime             @default(now())
+    userId         String               @db.Uuid
+    conversationId String               @db.Uuid
+
+    user           User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+    conversation   Conversation         @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+}
