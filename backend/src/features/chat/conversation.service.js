@@ -47,7 +47,8 @@ async function findOrCreateDirectConversation(ids) {
                 return existing || insertConversation(db, ids);
             }, { isolationLevel: "Serializable" });
         } catch (error) {
-            if (error.code !== "P2034") throw error;
+            const writeConflict = error.code === "P2034" || error.cause?.kind === "TransactionWriteConflict";
+            if (!writeConflict) throw error;
         }
     }
     throw new HttpError(503, "La conversación se está creando. Inténtalo de nuevo.");
