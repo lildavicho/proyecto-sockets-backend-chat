@@ -5,8 +5,6 @@ Chat en tiempo real con React, Express, Socket.IO y PostgreSQL. El frontend y el
 - [Puesta en marcha del backend](backend/README.md)
 - [Puesta en marcha del frontend](chat-frontend/README.md)
 - [Auditoría y pruebas reproducibles](docs/auditoria.md)
-- Informe del backend en [PDF](docs/Informe_Backend_Enlace_David_Mendez.pdf) y [Word](docs/Informe_Backend_Enlace_David_Mendez.docx).
-- Informe del frontend en [PDF](docs/Informe_Frontend_Enlace_David_Mendez.pdf) y [Word](docs/Informe_Frontend_Enlace_David_Mendez.docx).
 
 ## Abrir en Visual Studio Code
 
