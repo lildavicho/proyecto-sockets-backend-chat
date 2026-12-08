@@ -7,6 +7,7 @@
     "start": "bun src/server.js",
     "db:migrate": "bunx --bun prisma migrate dev",
     "db:generate": "bunx --bun prisma generate",
+    "db:local-account": "bun scripts/local-account.js",
     "db:studio": "bunx --bun prisma studio",
     "test:chat": "bun scripts/test-chat.js"
   },

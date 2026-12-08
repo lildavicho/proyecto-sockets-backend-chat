@@ -42,8 +42,8 @@ bun run test:chat "TOKEN_ANA" "ID_CONVERSACION"
 | --- | --- |
 | POST /api/auth/register | Crea usuario. 201 con `user` y `token`. |
 | POST /api/auth/login | 200 con `user` y `token`. |
-| GET /api/users | Usuarios disponibles (requiere token). |
-| POST /api/conversations | Crea conversación con el usuario autenticado. |
+| GET /api/users?q= | Búsqueda por nombre o correo. Devuelve hasta 50 coincidencias (requiere token). |
+| POST /api/conversations | Crea una conversación con el usuario autenticado. Las conversaciones directas sin título se reutilizan. |
 | GET /api/conversations | Conversaciones del usuario. |
 | GET /api/conversations/:id/messages?limit&before | Historial paginado. |
 | POST /api/conversations/:id/messages | Guarda y emite `message:new`. |
@@ -51,3 +51,5 @@ bun run test:chat "TOKEN_ANA" "ID_CONVERSACION"
 
 Eventos Socket.IO: `message:send` (con callback), `message:new`, `typing:start`, `typing:stop`.
 La conexión exige `auth.token`.
+
+Consulta la [auditoría](../docs/auditoria.md) para ejecutar las pruebas de integración.

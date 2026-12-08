@@ -1,0 +1,70 @@
+@import "tailwindcss";
+@import "./features/auth/auth.css";
+@import "./features/chat/chat.css";
+
+:root {
+  color-scheme: light;
+  font-family: "DM Sans Variable", system-ui, sans-serif;
+  color: #172033;
+  background: #f5f7fa;
+  --text: #172033;
+  --muted: #516073;
+  --surface: #fff;
+  --canvas: #f5f7fa;
+  --line: #dfe5ed;
+  --control-line: #aab5c6;
+  --accent: #254d98;
+  --accent-hover: #1c3e80;
+  --accent-soft: #eaf0fb;
+  --focus: #245cc3;
+  --ease-out: cubic-bezier(.23, 1, .32, 1);
+  --control-radius: .5rem;
+}
+
+body { margin: 0; }
+button { cursor: pointer; }
+button:disabled { cursor: default; }
+:where(button, input, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.brand { display: flex; align-items: center; gap: .625rem; font-size: 1.0625rem; font-weight: 750; }
+.brand-mark {
+  display: grid;
+  place-items: center;
+  inline-size: 2rem;
+  block-size: 2rem;
+  border-radius: .5rem;
+  background: var(--text);
+  color: var(--surface);
+}
+
+.icon-button, .primary-button {
+  display: inline-grid;
+  place-items: center;
+  min-block-size: 2.75rem;
+  border-radius: var(--control-radius);
+}
+.icon-button { flex: none; inline-size: 2.75rem; color: var(--muted); }
+.primary-button { background: var(--accent); color: var(--surface); font-weight: 700; }
+.primary-button:disabled { background: #e7ecf4; color: #5b677a; }
+.icon-button:disabled { opacity: .55; }
+.text-button { color: var(--accent); font-weight: 700; text-decoration: underline; text-underline-offset: .18em; }
+
+.error, .notice { border-radius: var(--control-radius); padding: .625rem .75rem; font-size: .875rem; }
+.error { background: #fff0ef; color: #972c29; }
+.notice { background: var(--accent-soft); color: #213f77; }
+.muted { color: var(--muted); font-size: .875rem; }
+.screen-loading { display: grid; min-block-size: 100dvh; place-content: center; color: var(--muted); }
+
+@media (hover: hover) and (pointer: fine) {
+  .icon-button:hover:not(:disabled) { background: #e9edf4; color: var(--text); }
+  .primary-button:hover:not(:disabled) { background: var(--accent-hover); }
+  .text-button:hover:not(:disabled) { color: var(--accent-hover); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(.icon-button, .primary-button) { transition: background-color 120ms var(--ease-out), scale 120ms var(--ease-out); }
+  :is(.icon-button, .primary-button):active:not(:disabled, :focus-visible) { scale: .97; }
+}
